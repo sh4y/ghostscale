@@ -1,0 +1,55 @@
+name: ghostscale
+
+services:
+  headscale:
+    container_name: ghostscale
+    image: headscale/headscale:latest
+    restart: unless-stopped
+    ports:
+      - "${PORT:-1114}:${PORT:-1114}"
+      - "50443:50443"
+    volumes:
+      - ./config:/etc/headscale:ro
+      - ./data:/var/lib/headscale
+      - ${CERTS_DIR}:/certs:ro
+    command: ["serve"]
+    environment:
+      - TZ=UTC
+    env_file:
+      - .env
+    networks:
+      - ghostscale
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "--no-check-certificate", "https://localhost:${PORT:-1114}/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  dyndns:
+    container_name: ghostscale-dns
+    image: alpine/curl:latest
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./scripts/dyndns.sh:/dyndns.sh:ro
+    entrypoint: ["/bin/sh", "/dyndns.sh"]
+    networks:
+      - ghostscale
+
+  ip-monitor:
+    container_name: ghostscale-monitor
+    image: alpine:latest
+    restart: unless-stopped
+    volumes:
+      - ./scripts/ip-monitor.sh:/ip-monitor.sh:ro
+    environment:
+      - DOMAIN=${DOMAIN}
+      - CHECK_INTERVAL=${CHECK_INTERVAL:-300}
+    command: sh -c "apk add --no-cache curl bind-tools && sh /ip-monitor.sh"
+    networks:
+      - ghostscale
+
+networks:
+  ghostscale:
+    driver: bridge
