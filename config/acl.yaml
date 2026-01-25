@@ -1,19 +1,22 @@
-# Headscale ACL Policy
-# https://tailscale.com/kb/1018/acls/
+{
+  // Headscale ACL Policy
+  // https://tailscale.com/kb/1018/acls/
 
-groups:
-  group:admin:
-    - admin
+  "groups": {},
+  "hosts": {},
+  "tagOwners": {},
 
-hosts: {}
-tagOwners: {}
+  // Allow all connections by default
+  "acls": [
+    {
+      "action": "accept",
+      "src": ["*"],
+      "dst": ["*:*"]
+    }
+  ],
 
-acls:
-  # Allow all connections by default
-  - action: accept
-    src: ["*"]
-    dst: ["*:*"]
-
-ssh: []
-autoApprovers:
-  routes: {}
+  "ssh": [],
+  "autoApprovers": {
+    "routes": {}
+  }
+}
