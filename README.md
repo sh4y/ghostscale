@@ -9,7 +9,7 @@ Self-hosted VPN using Headscale with automatic DNS management.
 #    Whitelist your IP: curl ifconfig.me
 
 # 2. Set up port forwarding on your router
-#    Forward ports 1114 and 50443 (TCP) to this machine
+#    Forward port 1114 (TCP) to this machine
 
 # 3. Run setup
 ./setup.sh
@@ -51,12 +51,11 @@ flowchart TD
 
 ### 1. Port Forwarding
 
-Forward these ports to the machine running Ghostscale:
+Forward this port to the machine running Ghostscale:
 
 | Port | Protocol | Purpose |
 |------|----------|---------|
 | 1114 | TCP | Headscale |
-| 50443 | TCP | gRPC |
 
 ### 2. Run Setup
 
@@ -205,7 +204,7 @@ ghostscale/
 - Wait for DNS propagation and retry
 
 **Clients can't connect**
-- Check port forwarding (1114 and 50443)
+- Check port forwarding (1114)
 - Verify DNS: `dig your-domain.com`
 - Check logs: `docker compose logs ghostscale`
 

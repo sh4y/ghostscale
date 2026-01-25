@@ -7,7 +7,7 @@ services:
     restart: unless-stopped
     ports:
       - "${PORT:-1114}:${PORT:-1114}"
-      - "50443:50443"
+      # gRPC (50443) intentionally not exposed - admin API uses Unix socket only
     volumes:
       - ./config:/etc/headscale:ro
       - ./data:/var/lib/headscale

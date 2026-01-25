@@ -49,4 +49,7 @@ log:
   format: text
   level: info
 
-randomize_client_port: false
+# ACL policy - controls access between nodes in the mesh
+acl_policy_path: /etc/headscale/acl.yaml
+
+randomize_client_port: true
