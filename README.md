@@ -57,6 +57,8 @@ Forward this port to the machine running Ghostscale:
 |------|----------|---------|
 | 1114 | TCP | Headscale |
 
+**Note:** Only one port is needed. Headscale handles gRPC over the same port - no separate gRPC port forwarding required.
+
 ### 2. Run Setup
 
 ```bash
