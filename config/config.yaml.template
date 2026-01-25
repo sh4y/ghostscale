@@ -50,6 +50,7 @@ log:
   level: info
 
 # ACL policy - controls access between nodes in the mesh
-acl_policy_path: /etc/headscale/acl.yaml
+policy:
+  path: /etc/headscale/acl.yaml
 
 randomize_client_port: true
