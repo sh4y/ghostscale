@@ -11,7 +11,6 @@ services:
     volumes:
       - ./config:/etc/headscale:ro
       - ./data:/var/lib/headscale
-      - ${CERTS_DIR}:/certs:ro
     command: ["serve"]
     environment:
       - TZ=UTC
@@ -20,7 +19,7 @@ services:
     networks:
       - ghostscale
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "--no-check-certificate", "https://localhost:${PORT:-1114}/health"]
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:${PORT:-1114}/health"]
       interval: 30s
       timeout: 10s
       retries: 3

@@ -4,9 +4,6 @@
 server_url: https://{{DOMAIN}}:{{PORT}}
 listen_addr: 0.0.0.0:{{PORT}}
 
-tls_cert_path: /certs/cert.pem
-tls_key_path: /certs/key.pem
-
 noise:
   private_key_path: /var/lib/headscale/noise_private.key
 
