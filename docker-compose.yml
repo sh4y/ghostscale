@@ -5,6 +5,18 @@ services:
     container_name: ghostscale
     image: headscale/headscale:latest
     restart: unless-stopped
+    # Runs as a normal user with no capabilities (the image defaults to root).
+    # The admin socket lives on a tmpfs owned by that user, so
+    # `docker exec ghostscale headscale ...` keeps working.
+    user: "1000:1000"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /var/run/headscale:uid=1000,gid=1000,mode=0770
+      - /tmp
     ports:
       - "${PORT:-1114}:${PORT:-1114}"
       # gRPC (50443) intentionally not exposed - admin API uses Unix socket only
